@@ -1,0 +1,10 @@
+{
+  "name": "fb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node build/demo.mjs",
+    "fetch": "node build/fetch.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

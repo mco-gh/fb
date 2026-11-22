@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fringe Benefits — the Fringe shows that are selling fast</title>
+  <meta name="description" content="Find the Edinburgh Fringe shows that are selling out fastest, in the genres you like, on the days you're there.">
+  <meta name="color-scheme" content="light">
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('fb:scheme') ?? 'light'; } catch {}
+  </script>
+  <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#170f14" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <path class="logo-ticket" d="M5 8.5A2.5 2.5 0 0 1 7.5 6h17A2.5 2.5 0 0 1 27 8.5V12a3.5 3.5 0 0 0 0 7v3.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 22.5V19a3.5 3.5 0 0 0 0-7z" transform="rotate(-8 16 16)"/>
+          <path class="logo-flame" d="M16.3 9.5c.4 2.3 3.7 3.6 3.7 7.2a4 4 0 0 1-8 0c0-1.6.8-2.7 1.7-3.4.1 1.1.6 1.8 1.3 2.1-.3-2.3.3-4.3 1.3-5.9z"/>
+        </svg>
+        <span>Fringe Benefits</span>
+      </a>
+      <p class="credit">Made with ❤️ by <a href="https://mco.dev/">Marc</a><a class="apps-link" href="https://mco.dev/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>All apps</a></p>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" command="show-modal" commandfor="about" aria-label="About Fringe Benefits">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.75" r="0.6" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" type="button" command="show-modal" commandfor="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.5v5M6 14.5v5"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>The Fringe shows <span class="hot">everyone's booking</span></h1>
+      <p class="tagline">Fringe Benefits watches how fast shows sell out, so you can find the hits early, in the genres you like, on the days you're there.</p>
+    </section>
+
+    <form class="panel" id="prefs">
+      <fieldset class="genres">
+        <legend>Genres</legend>
+        <div class="chips" id="genres"></div>
+      </fieldset>
+
+      <div class="row">
+        <fieldset class="trip">
+          <legend>Your trip</legend>
+          <div class="dates">
+            <label>From <input type="date" id="trip-from" required></label>
+            <label>To <input type="date" id="trip-to" required></label>
+          </div>
+        </fieldset>
+        <div class="field grow">
+          <label class="label" for="q">Search</label>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="q" placeholder="Show, act or venue" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+
+      <div class="row tools">
+        <label class="check"><input type="checkbox" id="only-trip" checked> Only shows on during my trip</label>
+        <label class="check"><input type="checkbox" id="hide-gone"> Hide shows sold out on my dates</label>
+        <label class="sort">Sort by
+          <select id="sort">
+            <option value="book">Book now first</option>
+            <option value="heat">Hottest</option>
+            <option value="title">Title</option>
+          </select>
+        </label>
+      </div>
+    </form>
+
+    <section class="asof" id="asof" hidden>
+      <div class="asof-head">
+        <span class="demo-badge" id="source-badge">Demo data</span>
+        <label for="asof-range">Sales as of <strong id="asof-label"></strong></label>
+      </div>
+      <input type="range" id="asof-range" step="1">
+      <p class="help" id="asof-help">Every show here is made up. Drag the slider to watch a pretend Fringe sell out, from tickets going on sale in June to the last night.</p>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <p class="summary" id="summary"></p>
+      <ol class="cards" id="cards"></ol>
+      <button type="button" class="soft-btn more" id="more" hidden>Show more</button>
+      <p class="empty" id="empty" hidden>No shows match. Try another genre or widen your dates.</p>
+    </section>
+
+    <footer class="copyright">
+      <p id="attribution"></p>
+      <p>© 2026 Marc Cohen</p>
+    </footer>
+  </main>
+
+  <template id="card-tpl">
+    <li class="card">
+      <div class="heat" role="img"><span class="heat-n"></span><span class="heat-l">heat</span></div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="genre"></span>
+          <span class="verdict"></span>
+        </div>
+        <h3 class="title"></h3>
+        <p class="byline"></p>
+        <p class="teaser"></p>
+        <p class="reasons"></p>
+        <div class="strip" role="img"></div>
+        <p class="where"></p>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="settings" aria-labelledby="settings-title" closedby="any">
+    <header class="dialog-head"><h2 id="settings-title">Settings</h2></header>
+    <div class="dialog-body">
+      <fieldset class="field">
+        <legend>Appearance</legend>
+        <div class="segmented" id="scheme">
+          <label><input type="radio" name="scheme" value="light dark"><span>System</span></label>
+          <label><input type="radio" name="scheme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Data</legend>
+        <div class="segmented" id="source">
+          <label><input type="radio" name="source" value="demo"><span>Demo</span></label>
+          <label><input type="radio" name="source" value="listings"><span>Fringe listings</span></label>
+        </div>
+        <p class="help" id="source-help">The demo is a made-up Fringe with simulated sales. Fringe listings come from the Edinburgh Festivals Listings API, once it's been fetched.</p>
+      </fieldset>
+    </div>
+    <form method="dialog" class="dialog-foot"><button class="primary-btn">Done</button></form>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title" closedby="any">
+    <header class="dialog-head"><h2 id="about-title">About Fringe Benefits</h2></header>
+    <div class="dialog-body about">
+      <p>With thousands of shows at the Edinburgh Festival Fringe, the hard part is finding the good ones. Fringe Benefits looks for the shows other people are rushing to book.</p>
+      <div>
+        <h3>How the heat score works</h3>
+        <ul>
+          <li><strong>Sold-out dates:</strong> the share of a show's dates that have sold out, weighted by room size. Selling out 300 seats counts for more than selling out 40, and a show with only a few dates needs more evidence.</li>
+          <li><strong>How early:</strong> dates that sell out weeks ahead count for more than ones that sell out on the night.</li>
+          <li><strong>Momentum:</strong> dates that sold out in the last three days.</li>
+          <li><strong>Extra dates:</strong> shows that added performances because of demand.</li>
+          <li><strong>Bigger rooms:</strong> acts that have moved to a bigger room since their last Fringe.</li>
+        </ul>
+        <p><strong>Book now</strong> means a show is hot and still has seats on your dates, or has only one of your dates left.</p>
+      </div>
+      <div>
+        <h3>Where the data comes from</h3>
+        <p>Show listings come from the Edinburgh Festivals Listings API. The listings don't say which dates are sold out, so this prototype runs on made-up demo data until it has a permitted source of availability.</p>
+        <p>Fringe Benefits is not an official Fringe app. Book tickets on <a href="https://www.edfringe.com/" target="_blank" rel="noopener">edfringe.com</a>.</p>
+      </div>
+      <div>
+        <h3>Privacy</h3>
+        <p>There's no account and no tracking. Your genres and dates are saved on this device.</p>
+      </div>
+    </div>
+    <form method="dialog" class="dialog-foot"><button class="primary-btn" autofocus>Close</button></form>
+  </dialog>
+
+  <noscript><p class="empty">Fringe Benefits needs JavaScript.</p></noscript>
+</body>
+</html>
