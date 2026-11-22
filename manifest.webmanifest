@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Fringe Benefits",
+  "short_name": "Fringe",
+  "description": "Find the Edinburgh Fringe shows that are selling out fastest, in the genres you like, on the days you're there.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8f1",
+  "theme_color": "#e0411b",
+  "categories": ["entertainment", "travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

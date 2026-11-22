@@ -11,7 +11,12 @@
   </script>
   <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#170f14" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fringe">
+  <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));</script>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -139,6 +144,11 @@
           <label><input type="radio" name="source" value="listings"><span>Fringe listings</span></label>
         </div>
         <p class="help" id="source-help">The demo is a made-up Fringe with simulated sales. Fringe listings come from the Edinburgh Festivals Listings API, once it's been fetched.</p>
+      </fieldset>
+      <fieldset class="field" id="install-field" hidden>
+        <legend>App</legend>
+        <p class="help">Install Fringe Benefits to open it from your home screen or dock, even offline.</p>
+        <div><button type="button" class="soft-btn" id="install">Install app</button></div>
       </fieldset>
     </div>
     <form method="dialog" class="dialog-foot"><button class="primary-btn">Done</button></form>

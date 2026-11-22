@@ -250,6 +250,11 @@ for (const input of document.querySelectorAll('#scheme input')) {
   });
 }
 
+// Install
+let installPrompt;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; $('install-field').hidden = false; });
+$('install').addEventListener('click', async () => { await installPrompt?.prompt(); installPrompt = null; $('install-field').hidden = true; });
+
 // Older browsers without the Invoker Commands API (command / commandfor).
 if (!('command' in HTMLButtonElement.prototype)) {
   for (const b of document.querySelectorAll('button[commandfor]')) b.addEventListener('click', () => document.getElementById(b.getAttribute('commandfor'))?.showModal());
