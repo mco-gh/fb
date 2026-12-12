@@ -39,4 +39,12 @@ node --test test/*.test.mjs
 
 Not an official Fringe app. Listings data provided courtesy of the Edinburgh Festivals Listings API.
 
+## License
+
+Code by Marc Cohen is licensed under the [Apache License 2.0](LICENSE). If you
+redistribute it or build on it, keep the [NOTICE](NOTICE) file with your copy, as the
+license requires. I'd also appreciate a credit in your README and on any website or app
+you make from it, such as: *Based on [Fringe Benefits](https://github.com/mco-gh/fb) by Marc Cohen.*
+Third-party code and data keep their own licenses, as noted above and in `vendor/`.
+
 © 2026 Marc Cohen
