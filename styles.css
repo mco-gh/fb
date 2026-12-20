@@ -108,6 +108,8 @@ a { color: var(--accent); }
 .icon-btn { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); transition: background-color 0.15s, scale 0.15s; }
 .icon-btn:hover { background: var(--sunken); }
 .icon-btn:active { scale: 0.94; }
+a.icon-btn { color: inherit; }
+.icon-btn .gh { fill: currentColor; stroke: none; }
 
 main {
   inline-size: min(100%, 62rem); margin-inline: auto;
