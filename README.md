@@ -15,6 +15,8 @@ Static HTML, CSS and JavaScript modules, with no build step.
   - extra dates added during the run;
   - the act moving to a bigger room since its last Fringe.
 - `app.js`: genre, trip and search filters, sorting and the cards. Each card has a strip with one cell per festival day: sold out, on sale, your trip, extra dates.
+- `languages/`: all the text, in English, French, Spanish and German. `i18n.js` puts it on the page.
+- `build/check-i18n.mjs`: finds missing or mismatched translations. Run it after changing any text.
 - `data/demo.json`: a simulated Fringe with 720 made-up shows, built by `node build/demo.mjs`. Every show has a hidden level of demand. Demand builds towards each performance, with more at weekends, late in the run and after reviews. A date sells out when demand passes the room's capacity. The demo has an "as of" slider, so you can watch sales from on-sale day in June to the last night.
 - `sw.js`: a network-first service worker that caches the app and the demo data, so it installs and opens offline. Bump `VERSION` whenever a cached file changes.
 - `build/fetch.mjs`: pulls real listings from the [Edinburgh Festivals Listings API](https://api.edinburghfestivalcity.com) into `data/listings.json`, in the same shape. It signs requests with HMAC-SHA1. It records room capacity and the act's room size the year before, and marks performances that appear after a show was first listed as extra dates. Once that file exists, Settings → Data offers it.

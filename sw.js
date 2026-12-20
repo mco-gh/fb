@@ -1,13 +1,18 @@
 // Offline support: network first, falling back to the cached app shell.
 // This keeps the app opening instantly, with the last data it saw, and
 // working as an installed app. Bump VERSION whenever any file below changes.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `fb-${VERSION}`;
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './i18n.js',
+  './languages/en.js',
+  './languages/fr.js',
+  './languages/es.js',
+  './languages/de.js',
   './score.js',
   './data/demo.json',
   './manifest.webmanifest',

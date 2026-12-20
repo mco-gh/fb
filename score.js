@@ -11,6 +11,7 @@
 //
 // soldAt is when a performance was first seen sold out; addedAt is when a
 // performance appeared after the show was first listed (an extra date).
+import { t, tn } from './i18n.js';
 
 export const DAY = 24 * 60;
 
@@ -80,14 +81,14 @@ export function scoreShow(show, asOf, tripFrom, tripTo) {
   // Plain-language reasons, strongest first.
   const reasons = [];
   if (soldN) {
-    reasons.push(`${soldN} of ${n} dates sold out`);
-    if (lead >= 1) reasons.push(`typically ${Math.round(lead)} day${Math.round(lead) === 1 ? '' : 's'} ahead`);
-    if (recent) reasons.push(`${recent} in the last 3 days`);
+    reasons.push(t('reason.sold', { sold: soldN, n }));
+    if (lead >= 1) reasons.push(tn('reason.ahead', Math.round(lead)));
+    if (recent) reasons.push(t('reason.recent', { n: recent }));
   } else {
-    reasons.push(`No dates sold out yet (of ${n})`);
+    reasons.push(t('reason.none', { n }));
   }
-  if (added) reasons.push(`${added} extra date${added === 1 ? '' : 's'} added`);
-  if (growth >= 1.3 && show.prev) reasons.push(`up from ${show.prev.capacity} to ${show.capacity} seats since ${show.prev.year}`);
+  if (added) reasons.push(tn('reason.added', added));
+  if (growth >= 1.3 && show.prev) reasons.push(t('reason.bigger', { before: show.prev.capacity, now: show.capacity, year: show.prev.year }));
 
   return {
     heat, verdict, reasons,

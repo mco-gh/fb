@@ -1,4 +1,7 @@
 import { DAY, scoreShow, dayKey, keyToMin, minToDate } from './score.js';
+import { language, languagePicker, locale, num, startLanguage, t, tn } from './i18n.js';
+
+startLanguage('fb:lang');
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 40;
@@ -9,6 +12,8 @@ const HUES = {
   'Dance, Physical Theatre and Circus': 175, 'Spoken Word': 210, "Children's Shows": 140,
   Events: 60, Exhibitions: 100,
 };
+// Genres are stored and matched in English.
+const genreName = (g) => { const key = `genre.${g}`, name = t(`genre.${g}`); return name === key ? g : name; };
 const hue = (g) => HUES[g] ?? ([...g].reduce((h, c) => h + c.charCodeAt(0), 0) * 37) % 360;
 
 // ───────── Preferences ─────────
@@ -20,8 +25,13 @@ let prefs = store.get('prefs', {});
 const savePrefs = () => store.set('prefs', prefs);
 
 // ───────── Formatting ─────────
-const fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-const fmtTime = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+let fmtDay, fmtTime;
+function setFormats() {
+  const where = language() === 'en' ? 'en-GB' : locale();
+  fmtDay = new Intl.DateTimeFormat(where, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  fmtTime = new Intl.DateTimeFormat(where, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+}
+setFormats();
 const day = (min) => fmtDay.format(minToDate(min));
 const when = (min) => `${day(min)}, ${fmtTime.format(minToDate(min))}`;
 
@@ -40,13 +50,16 @@ async function hasListings() {
   try { return (await fetch('./data/listings.json', { method: 'HEAD' })).ok; } catch { return false; }
 }
 
+let listings = false;
+function showSourceHelp() { $('source-help').textContent = t(listings ? 'data.help' : 'data.helpNone'); }
+
 async function start() {
-  const listings = await hasListings();
+  listings = await hasListings();
   const sourceInputs = document.querySelectorAll('#source input');
   for (const input of sourceInputs) {
     if (input.value === 'listings') input.disabled = !listings;
   }
-  if (!listings) $('source-help').textContent = 'The demo is a made-up Fringe with simulated sales. Fringe listings will appear here once they\'ve been fetched from the Edinburgh Festivals Listings API.';
+  showSourceHelp();
   const source = listings && prefs.source === 'listings' ? 'listings' : 'demo';
   for (const input of sourceInputs) {
     input.checked = input.value === source;
@@ -58,6 +71,10 @@ async function start() {
 async function use(source) {
   data = await load(source);
   asOf = data.asOf;
+  setUp(source);
+}
+
+function setUp(source) {
   const key = `${source}:${data.year}`;
   // Trip defaults to five days in the middle of the run.
   const trip = prefs.trips?.[key] ?? { from: dayKey(data.festStart + 13 * DAY), to: dayKey(data.festStart + 17 * DAY) };
@@ -74,7 +91,7 @@ async function use(source) {
     const input = label.querySelector('input');
     input.value = g;
     input.checked = chosen.has(g);
-    label.querySelector('span').append(g, ' ', Object.assign(document.createElement('small'), { textContent: count(g) }));
+    label.querySelector('span').append(genreName(g), ' ', Object.assign(document.createElement('small'), { textContent: count(g) }));
     return label;
   }));
 
@@ -97,8 +114,7 @@ async function use(source) {
     };
   }
   $('attribution').textContent = demo
-    ? 'Demo data: every show, act and venue is made up.'
-    : `Listings data provided courtesy of the Edinburgh Festivals Listings API. Updated ${when(data.asOf)}. Not an official Fringe app.`;
+    ? t('credit.demo') : t('credit.listings', { when: when(data.asOf) });
 
   $('only-trip').checked = prefs.onlyTrip ?? true;
   $('hide-gone').checked = prefs.hideGone ?? false;
@@ -121,13 +137,6 @@ function readForm() {
 
 // ───────── Rendering ─────────
 const ORDER = { book: 0, open: 1, gone: 2, past: 3, off: 4 };
-const VERDICT = {
-  book: 'Book now',
-  open: 'Seats on your dates',
-  gone: 'Sold out on your dates',
-  past: 'Your dates have passed',
-  off: 'Not on during your trip',
-};
 
 function render() {
   const { from, to } = readForm();
@@ -154,25 +163,22 @@ function render() {
 
   const book = onTrip.filter(({ x }) => x.verdict === 'book').length;
   const tripDays = Math.round((keyToMin(to) - keyToMin(from)) / DAY) + 1;
-  $('summary').innerHTML = '';
-  $('summary').append(
-    strong(onTrip.length.toLocaleString()), ` shows in your genres are on during your ${tripDays} day${tripDays === 1 ? '' : 's'}`,
-    book ? ', and ' : '.', ...(book ? [strong(book), ' look worth booking now.'] : []),
-    legend(),
-  );
+  const days = tn('summary.days', tripDays);
+  $('summary').innerHTML = t(book ? 'summary.book' : 'summary', { shows: strong(onTrip.length), book: strong(book), days });
+  $('summary').append(legend());
 
   $('empty').hidden = rows.length > 0;
   $('cards').replaceChildren(...rows.slice(0, shown).map(card(from, to)));
   $('more').hidden = rows.length <= shown;
-  $('more').textContent = `Show more (${(rows.length - shown).toLocaleString()} left)`;
+  $('more').textContent = t('more.left', { n: num(rows.length - shown) });
 }
 
-const strong = (t) => Object.assign(document.createElement('strong'), { textContent: t });
+const strong = (n) => `<strong>${num(n)}</strong>`;
 
 function legend() {
   const div = document.createElement('div');
   div.className = 'legend';
-  div.innerHTML = '<span><i class="sold"></i>Sold out</span><span><i class="open"></i>On sale</span><span><i class="trip"></i>Your trip</span><span><i class="added"></i>Extra date</span>';
+  div.innerHTML = `<span><i class="sold"></i>${t('legend.sold')}</span><span><i class="open"></i>${t('legend.open')}</span><span><i class="trip"></i>${t('trip')}</span><span><i class="added"></i>${t('legend.added')}</span>`;
   div.style.marginBlockStart = '0.5rem';
   return div;
 }
@@ -182,15 +188,15 @@ const card = (from, to) => ({ s, x }) => {
   const li = tpl.content.firstElementChild.cloneNode(true);
   const heat = li.querySelector('.heat');
   heat.style.setProperty('--heat', x.heat);
-  heat.setAttribute('aria-label', `Heat ${x.heat} out of 100`);
+  heat.setAttribute('aria-label', t('heat.label', { n: x.heat }));
   li.querySelector('.heat-n').textContent = x.heat;
 
   const genre = li.querySelector('.genre');
-  genre.textContent = s.genre;
+  genre.textContent = genreName(s.genre);
   genre.style.setProperty('--h', hue(s.genre));
   const verdict = li.querySelector('.verdict');
   verdict.dataset.v = x.verdict;
-  verdict.textContent = x.verdict === 'book' && x.nextOpen ? `Book now · ${x.mineOpen} of ${x.mine} left` : VERDICT[x.verdict];
+  verdict.textContent = x.verdict === 'book' && x.nextOpen ? t('verdict.bookLeft', { open: x.mineOpen, n: x.mine }) : t(`verdict.${x.verdict}`);
 
   const title = li.querySelector('.title');
   if (s.url) title.append(Object.assign(document.createElement('a'), { href: s.url, target: '_blank', rel: 'noopener', textContent: s.title }));
@@ -217,14 +223,14 @@ const card = (from, to) => ({ s, x }) => {
     else if (!isSold) { cell.classList.remove('sold'); cell.classList.add("open"); }
     if (start < asOf) cell.classList.add('past');
     if (added) cell.classList.add('added');
-    cell.title = `${when(start)}: ${isSold ? `sold out (${day(sold)})` : start < asOf ? 'performed' : 'on sale'}${added ? ', extra date' : ''}`;
+    cell.title = t(isSold ? 'cell.sold' : start < asOf ? 'cell.past' : 'cell.open', { when: when(start), day: isSold ? day(sold) : '' }) + (added ? t('cell.extra') : '');
   }
   cells.forEach((c, i) => { const m = first + i * DAY; if (m >= tripA && m <= tripB) c.classList.add('trip'); });
   strip.append(...cells);
-  strip.setAttribute('aria-label', `${x.soldN} of ${x.n} performances sold out`);
+  strip.setAttribute('aria-label', t('strip.label', { sold: x.soldN, n: x.n }));
 
-  const seats = s.capacity ? ` (${s.capacity} seats)` : '';
-  const next = x.nextOpen ? ` · Next on your dates: ${when(x.nextOpen)}` : '';
+  const seats = s.capacity ? ` (${t('seats', { n: s.capacity })})` : '';
+  const next = x.nextOpen ? ` · ${t('next', { when: when(x.nextOpen) })}` : '';
   li.querySelector('.where').textContent = `${s.venue}${s.space ? ` – ${s.space}` : ''}${seats}${next}`;
   return li;
 };
@@ -239,6 +245,13 @@ $('prefs').addEventListener('input', (e) => {
 });
 $('prefs').addEventListener('submit', (e) => e.preventDefault());
 $('more').addEventListener('click', () => { shown += PAGE; render(); });
+
+// Language
+languagePicker($('lang'), () => {
+  setFormats();
+  showSourceHelp();
+  if (data) setUp(data.source === 'demo' ? 'demo' : 'listings');
+});
 
 // Appearance
 const schemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -273,5 +286,5 @@ if (!('command' in HTMLButtonElement.prototype)) {
 
 start().catch((err) => {
   $('empty').hidden = false;
-  $('empty').textContent = `Couldn't load the show data (${err.message}).`;
+  $('empty').textContent = t('loadFailed', { why: err.message });
 });

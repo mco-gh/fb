@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <link rel="canonical" href="https://mco.dev/fb/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fringe Benefits — the Fringe shows that are selling fast</title>
+  <title data-i18n="title">Fringe Benefits — the Fringe shows that are selling fast</title>
   <meta name="description" content="Find the Edinburgh Fringe shows that are selling out fastest, in the genres you like, on the days you're there.">
   <meta name="color-scheme" content="light">
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('fb:scheme') ?? 'light'; } catch {}
+  </script>
+  <script>
+    // In another language, keep the English text out of sight until i18n.js has replaced it.
+    try { if (!/^"?en/i.test(new URLSearchParams(location.search).get('lang') ?? localStorage.getItem('fb:lang') ?? navigator.language)) document.documentElement.classList.add('translating'); } catch {}
   </script>
   <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#170f14" media="(prefers-color-scheme: dark)">
@@ -31,18 +35,18 @@
           <path class="logo-ticket" d="M5 8.5A2.5 2.5 0 0 1 7.5 6h17A2.5 2.5 0 0 1 27 8.5V12a3.5 3.5 0 0 0 0 7v3.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 22.5V19a3.5 3.5 0 0 0 0-7z" transform="rotate(-8 16 16)"/>
           <path class="logo-flame" d="M16.3 9.5c.4 2.3 3.7 3.6 3.7 7.2a4 4 0 0 1-8 0c0-1.6.8-2.7 1.7-3.4.1 1.1.6 1.8 1.3 2.1-.3-2.3.3-4.3 1.3-5.9z"/>
         </svg>
-        <span>Fringe Benefits</span>
+        <span translate="no">Fringe Benefits</span>
       </a>
-      <p class="credit">Made with ❤️ by <a href="https://mco.dev/">Marc</a><span class="credit-links"><a class="apps-link" href="https://mco.dev/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>All apps</a><a class="apps-link" href="https://mco.dev/privacy/#fb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.6v5.4c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.1z"/></svg>Privacy</a></span></p>
+      <p class="credit"><span data-i18n-link="credit">Made with ❤️ by <a href="https://mco.dev/about" translate="no">Marc</a></span><span class="credit-links"><a class="apps-link" href="https://mco.dev/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span data-i18n="nav.apps">All apps</span></a><a class="apps-link" href="https://mco.dev/privacy/#fb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.6v5.4c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.1z"/></svg><span data-i18n="nav.privacy">Privacy</span></a></span></p>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" type="button" command="show-modal" commandfor="about" aria-label="About Fringe Benefits">
+      <button data-i18n-label="about" class="icon-btn" type="button" command="show-modal" commandfor="about" aria-label="About Fringe Benefits">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.75" r="0.6" fill="currentColor"/></svg>
       </button>
-      <a class="icon-btn" href="https://github.com/mco-gh/fb" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
+      <a data-i18n-label="nav.source" data-i18n-title="nav.source" class="icon-btn" href="https://github.com/mco-gh/fb" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.52c.48.09.65-.2.65-.46v-1.6c-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.4-1.06-1.4-.86-.59.07-.58.07-.58.95.07 1.45.98 1.45.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.7 0-1.04.37-1.89.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.61.97a9.1 9.1 0 0 1 4.76 0c1.81-1.23 2.6-.97 2.6-.97.52 1.31.2 2.28.1 2.52.61.66.98 1.51.98 2.55 0 3.66-2.23 4.46-4.35 4.7.34.29.65.87.65 1.76v2.6c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5z"/></svg>
       </a>
-      <button class="icon-btn" type="button" command="show-modal" commandfor="settings" aria-label="Settings">
+      <button data-i18n-label="settings" class="icon-btn" type="button" command="show-modal" commandfor="settings" aria-label="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.5v5M6 14.5v5"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
       </button>
     </div>
@@ -50,41 +54,41 @@
 
   <main>
     <section class="hero">
-      <h1>The Fringe shows <span class="hot">everyone's booking</span></h1>
-      <p class="tagline">Fringe Benefits watches how fast shows sell out, so you can find the hits early, in the genres you like, on the days you're there.</p>
+      <h1 data-i18n-html="hero">The Fringe shows <span class="hot">everyone's booking</span></h1>
+      <p data-i18n="hero.sub" class="tagline">Fringe Benefits watches how fast shows sell out, so you can find the hits early, in the genres you like, on the days you're there.</p>
     </section>
 
     <form class="panel" id="prefs">
       <fieldset class="genres">
-        <legend>Genres</legend>
+        <legend data-i18n="genres">Genres</legend>
         <div class="chips" id="genres"></div>
       </fieldset>
 
       <div class="row">
         <fieldset class="trip">
-          <legend>Your trip</legend>
+          <legend data-i18n="trip">Your trip</legend>
           <div class="dates">
-            <label>From <input type="date" id="trip-from" required></label>
-            <label>To <input type="date" id="trip-to" required></label>
+            <label><span data-i18n="from">From</span> <input type="date" id="trip-from" required></label>
+            <label><span data-i18n="to">To</span> <input type="date" id="trip-to" required></label>
           </div>
         </fieldset>
         <div class="field grow">
-          <label class="label" for="q">Search</label>
+          <label data-i18n="search" class="label" for="q">Search</label>
           <div class="search-box">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input type="search" id="q" placeholder="Show, act or venue" autocomplete="off" spellcheck="false">
+            <input data-i18n-placeholder="search.placeholder" type="search" id="q" placeholder="Show, act or venue" autocomplete="off" spellcheck="false">
           </div>
         </div>
       </div>
 
       <div class="row tools">
-        <label class="check"><input type="checkbox" id="only-trip" checked> Only shows on during my trip</label>
-        <label class="check"><input type="checkbox" id="hide-gone"> Hide shows sold out on my dates</label>
-        <label class="sort">Sort by
+        <label class="check"><input type="checkbox" id="only-trip" checked> <span data-i18n="onlyTrip">Only shows on during my trip</span></label>
+        <label class="check"><input type="checkbox" id="hide-gone"> <span data-i18n="hideGone">Hide shows sold out on my dates</span></label>
+        <label class="sort"><span data-i18n="sort">Sort by</span>
           <select id="sort">
-            <option value="book">Book now first</option>
-            <option value="heat">Hottest</option>
-            <option value="title">Title</option>
+            <option data-i18n="sort.book" value="book">Book now first</option>
+            <option data-i18n="sort.heat" value="heat">Hottest</option>
+            <option data-i18n="sort.title" value="title">Title</option>
           </select>
         </label>
       </div>
@@ -92,29 +96,29 @@
 
     <section class="asof" id="asof" hidden>
       <div class="asof-head">
-        <span class="demo-badge" id="source-badge">Demo data</span>
-        <label for="asof-range">Sales as of <strong id="asof-label"></strong></label>
+        <span data-i18n="demo" class="demo-badge" id="source-badge">Demo data</span>
+        <label for="asof-range"><span data-i18n="asOf">Sales as of</span> <strong id="asof-label"></strong></label>
       </div>
       <input type="range" id="asof-range" step="1">
-      <p class="help" id="asof-help">Every show here is made up. Drag the slider to watch a pretend Fringe sell out, from tickets going on sale in June to the last night.</p>
+      <p data-i18n="asOf.help" class="help" id="asof-help">Every show here is made up. Drag the slider to watch a pretend Fringe sell out, from tickets going on sale in June to the last night.</p>
     </section>
 
     <section class="results" aria-live="polite">
       <p class="summary" id="summary"></p>
       <ol class="cards" id="cards"></ol>
-      <button type="button" class="soft-btn more" id="more" hidden>Show more</button>
-      <p class="empty" id="empty" hidden>No shows match. Try another genre or widen your dates.</p>
+      <button data-i18n="more" type="button" class="soft-btn more" id="more" hidden>Show more</button>
+      <p data-i18n="empty" class="empty" id="empty" hidden>No shows match. Try another genre or widen your dates.</p>
     </section>
 
     <footer class="copyright">
       <p id="attribution"></p>
-      <p>© 2026 Marc Cohen</p>
+      <p translate="no">© 2026 Marc Cohen</p>
     </footer>
   </main>
 
   <template id="card-tpl">
     <li class="card">
-      <div class="heat" role="img"><span class="heat-n"></span><span class="heat-l">heat</span></div>
+      <div class="heat" role="img"><span class="heat-n"></span><span data-i18n="heat" class="heat-l">heat</span></div>
       <div class="card-body">
         <div class="card-top">
           <span class="genre"></span>
@@ -131,62 +135,66 @@
   </template>
 
   <dialog id="settings" aria-labelledby="settings-title" closedby="any">
-    <header class="dialog-head"><h2 id="settings-title">Settings</h2></header>
+    <header class="dialog-head"><h2 data-i18n="settings" id="settings-title">Settings</h2></header>
     <div class="dialog-body">
+      <div class="lang-row">
+        <label for="lang" data-i18n="language">Language</label>
+        <select id="lang"></select>
+      </div>
       <fieldset class="field">
-        <legend>Appearance</legend>
+        <legend data-i18n="scheme">Appearance</legend>
         <div class="segmented" id="scheme">
-          <label><input type="radio" name="scheme" value="light dark"><span>System</span></label>
-          <label><input type="radio" name="scheme" value="light"><span>Light</span></label>
-          <label><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
+          <label><input type="radio" name="scheme" value="light dark"><span data-i18n="scheme.system">System</span></label>
+          <label><input type="radio" name="scheme" value="light"><span data-i18n="scheme.light">Light</span></label>
+          <label><input type="radio" name="scheme" value="dark"><span data-i18n="scheme.dark">Dark</span></label>
         </div>
       </fieldset>
       <fieldset class="field">
-        <legend>Data</legend>
+        <legend data-i18n="data">Data</legend>
         <div class="segmented" id="source">
-          <label><input type="radio" name="source" value="demo"><span>Demo</span></label>
-          <label><input type="radio" name="source" value="listings"><span>Fringe listings</span></label>
+          <label><input type="radio" name="source" value="demo"><span data-i18n="data.demo">Demo</span></label>
+          <label><input type="radio" name="source" value="listings"><span data-i18n="data.listings">Fringe listings</span></label>
         </div>
-        <p class="help" id="source-help">The demo is a made-up Fringe with simulated sales. Fringe listings come from the Edinburgh Festivals Listings API, once it's been fetched.</p>
+        <p data-i18n="data.help" class="help" id="source-help">The demo is a made-up Fringe with simulated sales. Fringe listings come from the Edinburgh Festivals Listings API, once it's been fetched.</p>
       </fieldset>
       <fieldset class="field" id="install-field" hidden>
-        <legend>App</legend>
-        <p class="help">Install Fringe Benefits to open it from your home screen or dock, even offline.</p>
-        <div><button type="button" class="soft-btn" id="install">Install app</button></div>
-        <p class="help" id="install-tip" hidden><span>To install, tap Share</span> <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.15em;height:1.15em;vertical-align:-0.2em"><path d="M12 3v12M8 7l4-4 4 4M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg><span>, then “Add to Home Screen”.</span></p>
+        <legend data-i18n="app">App</legend>
+        <p data-i18n="app.help" class="help">Install Fringe Benefits to open it from your home screen or dock, even offline.</p>
+        <div><button data-i18n="install" type="button" class="soft-btn" id="install">Install app</button></div>
+        <p class="help" id="install-tip" hidden><span data-i18n="install.tip1">To install, tap Share</span> <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.15em;height:1.15em;vertical-align:-0.2em"><path d="M12 3v12M8 7l4-4 4 4M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg><span data-i18n="install.tip2">, then “Add to Home Screen”.</span></p>
       </fieldset>
     </div>
-    <form method="dialog" class="dialog-foot"><button class="primary-btn">Done</button></form>
+    <form method="dialog" class="dialog-foot"><button data-i18n="done" class="primary-btn">Done</button></form>
   </dialog>
 
   <dialog id="about" aria-labelledby="about-title" closedby="any">
-    <header class="dialog-head"><h2 id="about-title">About Fringe Benefits</h2></header>
+    <header class="dialog-head"><h2 data-i18n="about" id="about-title">About Fringe Benefits</h2></header>
     <div class="dialog-body about">
-      <p>With thousands of shows at the Edinburgh Festival Fringe, the hard part is finding the good ones. Fringe Benefits looks for the shows other people are rushing to book.</p>
+      <p data-i18n="about.1">With thousands of shows at the Edinburgh Festival Fringe, the hard part is finding the good ones. Fringe Benefits looks for the shows other people are rushing to book.</p>
       <div>
-        <h3>How the heat score works</h3>
+        <h3 data-i18n="about.heat">How the heat score works</h3>
         <ul>
-          <li><strong>Sold-out dates:</strong> the share of a show's dates that have sold out, weighted by room size. Selling out 300 seats counts for more than selling out 40, and a show with only a few dates needs more evidence.</li>
-          <li><strong>How early:</strong> dates that sell out weeks ahead count for more than ones that sell out on the night.</li>
-          <li><strong>Momentum:</strong> dates that sold out in the last three days.</li>
-          <li><strong>Extra dates:</strong> shows that added performances because of demand.</li>
-          <li><strong>Bigger rooms:</strong> acts that have moved to a bigger room since their last Fringe.</li>
+          <li data-i18n-html="about.heat1"><strong>Sold-out dates:</strong> the share of a show's dates that have sold out, weighted by room size. Selling out 300 seats counts for more than selling out 40, and a show with only a few dates needs more evidence.</li>
+          <li data-i18n-html="about.heat2"><strong>How early:</strong> dates that sell out weeks ahead count for more than ones that sell out on the night.</li>
+          <li data-i18n-html="about.heat3"><strong>Momentum:</strong> dates that sold out in the last three days.</li>
+          <li data-i18n-html="about.heat4"><strong>Extra dates:</strong> shows that added performances because of demand.</li>
+          <li data-i18n-html="about.heat5"><strong>Bigger rooms:</strong> acts that have moved to a bigger room since their last Fringe.</li>
         </ul>
-        <p><strong>Book now</strong> means a show is hot and still has seats on your dates, or has only one of your dates left.</p>
+        <p data-i18n-html="about.heat6"><strong>Book now</strong> means a show is hot and still has seats on your dates, or has only one of your dates left.</p>
       </div>
       <div>
-        <h3>Where the data comes from</h3>
-        <p>Show listings come from the Edinburgh Festivals Listings API. The listings don't say which dates are sold out, so this prototype runs on made-up demo data until it has a permitted source of availability.</p>
-        <p>Fringe Benefits is not an official Fringe app. Book tickets on <a href="https://www.edfringe.com/" target="_blank" rel="noopener">edfringe.com</a>.</p>
+        <h3 data-i18n="about.data">Where the data comes from</h3>
+        <p data-i18n="about.data1">Show listings come from the Edinburgh Festivals Listings API. The listings don't say which dates are sold out, so this prototype runs on made-up demo data until it has a permitted source of availability.</p>
+        <p data-i18n-html="about.data2">Fringe Benefits is not an official Fringe app. Book tickets on <a href="https://www.edfringe.com/" target="_blank" rel="noopener">edfringe.com</a>.</p>
       </div>
       <div>
-        <h3>Privacy</h3>
-        <p>There's no account. Your genres and dates are saved on this device. Like all of mco.dev, this page counts visits, without cookies. See the <a href="https://mco.dev/privacy/#fb" target="_blank" rel="noopener">privacy page</a>.</p>
+        <h3 data-i18n="nav.privacy">Privacy</h3>
+        <p data-i18n-html="about.privacy">There's no account. Your genres and dates are saved on this device. Like all of mco.dev, this page counts visits, without cookies. See the <a href="https://mco.dev/privacy/#fb" target="_blank" rel="noopener">privacy page</a>.</p>
       </div>
     </div>
-    <form method="dialog" class="dialog-foot"><button class="primary-btn" autofocus>Close</button></form>
+    <form method="dialog" class="dialog-foot"><button data-i18n="close" class="primary-btn" autofocus>Close</button></form>
   </dialog>
 
-  <noscript><p class="empty">Fringe Benefits needs JavaScript.</p></noscript>
+  <noscript><p data-i18n="noscript" class="empty">Fringe Benefits needs JavaScript.</p></noscript>
 </body>
 </html>
