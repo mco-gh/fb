@@ -3,6 +3,7 @@ export default {
   code: 'es',
   name: 'Español',
   strings: {
+    'prototype': 'Prototipo',
     'nav.apps': 'Todas las apps',
     'nav.privacy': 'Privacidad',
     'nav.source': 'Código fuente en GitHub',

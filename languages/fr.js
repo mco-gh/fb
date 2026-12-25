@@ -3,6 +3,7 @@ export default {
   code: 'fr',
   name: 'Français',
   strings: {
+    'prototype': 'Prototype',
     'nav.apps': 'Toutes les applis',
     'nav.privacy': 'Confidentialité',
     'nav.source': 'Code source sur GitHub',
