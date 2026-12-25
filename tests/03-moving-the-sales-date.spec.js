@@ -9,6 +9,6 @@ test('slide through the sales, and watch a show heat up', async ({ page }) => {
   expect(now).toBeGreaterThan(55);
   await page.getByLabel('Sales as of').fill('10');
   await expect(page.getByText('Sat 6 Jun', { exact: false })).toBeVisible();
-  expect(await heat()).toBeLessThan(now);
+  await expect.poll(() => heat()).toBeLessThan(now);
   await expect(show(page, 'The Electric Lies')).not.toContainText('Sold out on your dates');
 });

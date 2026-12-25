@@ -1,3 +1,5 @@
+const { expect } = require('@playwright/test');
+
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 
 /** Open the app with nothing saved. Its demo is a made-up Fringe, always the same one. */
@@ -8,6 +10,7 @@ async function openApp(page) {
 /** Tick these genres and no others. */
 async function chooseGenres(page, names) {
   const genres = page.getByRole('group', { name: 'Genres' }).getByRole('checkbox');
+  await expect(genres.first()).toBeVisible(); // all() doesn't wait for them
   for (const box of await genres.all()) {
     const name = await box.evaluate((input) => input.closest('label').innerText);
     const want = names.some((n) => name.startsWith(n));
